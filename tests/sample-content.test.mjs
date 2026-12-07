@@ -1,10 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { company, services, projects, clients } from '../src/data/content.js';
-test('identity and illustrative content', () => {
+import { company, services, projects, sectors } from '../src/data/content.js';
+test('content describes cleaning and six sectors without invented clients', () => {
  assert.equal(company.name, 'AIMR Cleaning Services');
- assert.ok(services.every(item => /sample/i.test(item.description) && /unconfirmed/i.test(item.description)));
- assert.ok(projects.every(item => /sample/i.test(item.title) && item.image && item.alt));
- assert.ok(clients.every(item => /sample/i.test(item.name)));
+ assert.equal(sectors.length, 6);
+ assert.equal(new Set(sectors.map(item => item.title)).size, 6);
+ assert.ok(sectors.every(item => item.description));
+ assert.ok(services.every(item => item.description));
+ assert.ok(projects.every(item => /illustrative/i.test(item.description) && item.image && item.alt));
 });
 

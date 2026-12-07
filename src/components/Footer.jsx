@@ -1,6 +1,6 @@
 
 import { Link } from 'react-router';
-import { Mail, Phone, MapPin } from 'lucide-react';
+
 import { company } from '../data/content';
 
 function Footer() {
@@ -12,7 +12,7 @@ function Footer() {
         {/* Company Information */}
         <div>
           <h2 className="mb-4 text-2xl font-bold">
-            <img className="brand-logo" src={`${import.meta.env.BASE_URL}images/logo.jpg`} alt="" width="96" height="64" />{company.name}
+            <img className="brand-logo" src={`${import.meta.env.BASE_URL}images/logo.png`} alt="" width="96" height="64" />{company.name}
           </h2>
 
           <p className="text-sm leading-7 text-slate-400">
@@ -29,34 +29,10 @@ function Footer() {
             <Link to="/about">About Us</Link>
             <Link to="/services">Services</Link>
             <Link to="/projects">Projects</Link>
-            <Link to="/clients">Clients</Link>
-            <Link to="/contact">Contact Us</Link>
+            <Link to="/who-we-serve">Who We Serve</Link>
           </div>
         </div>
 
-        {/* Contact Information */}
-        <div>
-          <h3 className="mb-5 font-semibold">Contact Information</h3>
-
-          <div className="flex flex-col gap-4 text-sm text-slate-400">
-
-            <p className="flex items-center gap-3">
-              <MapPin size={18} />
-              {company.address}
-            </p>
-
-            <p className="flex items-center gap-3">
-              <Phone size={18} />
-              {company.phone}
-            </p>
-
-            <p className="flex items-center gap-3">
-              <Mail size={18} />
-              {company.email}
-            </p>
-
-          </div>
-        </div>
 
       </div>
 

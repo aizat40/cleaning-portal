@@ -16,7 +16,7 @@ test('navigation supports Escape and identifies both landmarks', () => {
   assert.match(nav, /\.focus\(/);
 });
 
-test('footer includes clients and text links are underlined', () => {
-  assert.match(read('src/components/Footer.jsx'), /to="\/clients"/);
+test('footer includes who we serve and text links are underlined', () => {
+  assert.match(read('src/components/Footer.jsx'), /to="\/who-we-serve"/);
   assert.match(read('src/styles/global.css'), /\.text-link\s*\{[^}]*text-decoration:\s*underline/s);
 });

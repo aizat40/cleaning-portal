@@ -45,9 +45,9 @@ footer a { text-decoration:none; } footer a:hover { color:#fff; text-decoration:
 .stats-inner p, .stats-inner span { color:#bfcdc7; font-size:.85rem; } .stats-inner strong { display:block; color:#e1eee7; font-size:2.3rem; font-weight:400; }
 .section-head { display:flex; justify-content:space-between; align-items:end; gap:2rem; margin-bottom:2.5rem; }
 .section-head > p { max-width:25rem; } .section-head .text-link { white-space:nowrap; }
-.detail-card, .info-panel, .empty-state, .contact-item { background:#1b2b2e; border:1px solid #34484a; border-radius:0; padding:2rem; }
-.detail-card svg, .contact-item svg { color:#bdd8cb; }
-.section .detail-card h2, .contact-item h2, .info-panel h2 { font-size:1.3rem; letter-spacing:-.02em; }
+.detail-card, .info-panel, .empty-state { background:#1b2b2e; border:1px solid #34484a; border-radius:0; padding:2rem; }
+.detail-card svg { color:#bdd8cb; }
+.section .detail-card h2, .info-panel h2 { font-size:1.3rem; letter-spacing:-.02em; }
 .service-card { min-height:17rem; display:flex; flex-direction:column; } .service-card svg { margin-bottom:auto; } .service-card h3 { margin-top:2rem; }
 .why-band { background:#243c3b; } .why-band .section h2 { max-width:16ch; }
 .industry-list { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); }
@@ -61,7 +61,6 @@ footer a { text-decoration:none; } footer a:hover { color:#fff; text-decoration:
 .client-strip span { padding:2rem 1rem; border-bottom:1px solid var(--line); color:#c8d8d0; font-weight:600; text-align:center; }
 .home-cta { background:#314e49; padding-block:clamp(5rem,8vw,7rem); } .cta-inner { display:flex; align-items:end; justify-content:space-between; gap:2rem; } .home-cta p { color:#c5d6ce; }
 .logo-placeholder { background:#1b2b2e; border:1px solid #415552; color:#c3d5ca; }
-.contact-form-wrap label { color:#d2dfd8; } .contact-form-wrap input, .contact-form-wrap textarea { background:#233538; border-color:#516760; color:#d7e5dc; }
 .reveal-ready { opacity:0; transform:translateY(18px); transition:opacity .65s ease, transform .65s ease; } .reveal-ready.is-visible { opacity:1; transform:none; }
 @media (min-width:768px) { .hero-inner { grid-template-columns:1fr .85fr; } }
 @media (max-width:767px) { .hero-inner { padding-block:4rem 2.5rem; } .hero-art { height:18rem; } .stats-inner { grid-template-columns:repeat(3,1fr); } .stats-inner > div:first-child { grid-column:1/-1; } .section-head, .cta-inner { display:block; } .section-head .text-link, .cta-inner .button { margin-top:1.5rem; } .industry-list { grid-template-columns:repeat(2,1fr); } .client-strip { grid-template-columns:repeat(2,1fr); } }
@@ -74,7 +73,242 @@ footer a { text-decoration:none; } footer a:hover { color:#fff; text-decoration:
 .hero-art:before, .hero-art:after { display:none; }
 .hero-art .photo, .project-image .photo { display:block; width:100%; height:100%; object-fit:cover; }
 .hero-art figcaption { position:absolute; bottom:0; left:0; right:0; padding:2.5rem 1.2rem 1rem; background:linear-gradient(transparent,rgba(10,20,23,.85)); color:#fff; font-size:.75rem; }
-.project-image { display:block; height:auto; aspect-ratio:3 / 2; overflow:hidden; }
+.project-image { display:block; min-width:0; min-height:0; width:100%; height:auto; aspect-ratio:3 / 2; overflow:hidden; }
 .photo-fallback { display:grid; place-items:center; width:100%; height:100%; min-height:15rem; padding:1rem; background:#304947; color:#eef5f1; font-size:.85rem; text-align:center; }
 .project-preview { overflow:hidden; }
-@media (prefers-reduced-motion:no-preference) { .project-image .photo { transition:transform .45s ease; } .project-preview:hover .photo, .project-card:hover .photo { transform:scale(1.025); } }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) { .project-image .photo { transition:transform .45s ease; } .project-preview:hover .photo, .project-preview:focus-within .photo, .project-card:hover .photo, .project-card:focus-within .photo { transform:scale(1.025); } }
+/* Phase 9.5: interactions are progressive enhancements. */
+html { scroll-padding-top: 6rem; }
+header.sticky.is-scrolled { background:rgba(255,255,255,.9); box-shadow:0 6px 24px rgba(23,23,23,.08); backdrop-filter:blur(14px); }
+.reveal-ready:focus-within { opacity:1; transform:none; }
+.back-to-top { position:fixed; right:1.25rem; bottom:1.25rem; z-index:40; display:grid; place-items:center; width:3rem; height:3rem; border:1px solid #171717; background:#6495ED; color:#171717; cursor:pointer; box-shadow:0 4px 16px rgba(23,23,23,.16); }
+.back-to-top[hidden] { display:none; }
+.back-to-top:hover { background:#82aaf2; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  header.sticky { transition:background-color .2s ease, box-shadow .2s ease; }
+  .home-hero::before { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(28rem circle at calc(50% + var(--motion-x, 0) * 50%) calc(50% + var(--motion-y, 0) * 50%), rgba(100,149,237,.13), transparent 70%); opacity:0; transition:opacity .25s ease; }
+  .home-hero.motion-active::before { opacity:1; }
+  .hero-actions .button, .service-card, .project-preview, .project-card { transition:transform .25s ease, box-shadow .25s ease; }
+  .hero-actions .button.motion-active { transform:translate(calc(var(--motion-x) * 5px), calc(var(--motion-y) * 5px)); }
+  .service-card.motion-active, .project-preview.motion-active, .project-card.motion-active { transform:perspective(900px) rotateX(calc(var(--motion-y) * -2deg)) rotateY(calc(var(--motion-x) * 2deg)); box-shadow:0 10px 25px rgba(23,23,23,.1); }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .reveal-ready { opacity:1; transform:none; transition:none; } }
+
+.hero-inner > *, .home-split > *, .card-grid > * { min-width: 0; }
+.hero-inner h1, .section h2, .page-hero h1 { overflow-wrap: anywhere; }
+.sector-grid { margin-top: 2rem; }
+@media (max-width: 767px) { .hero-inner h1 { font-size: clamp(2.5rem, 10vw, 4rem); } }
+
+/* Phase 9.4 light corporate theme. Dark ink on cornflower provides
+   accessible contrast; white text on #6495ED does not meet WCAG AA. */
+:root { color-scheme: light; --ink:#171717; --muted:#424242; --line:#d4d8dd; --surface:#fff; --accent:#6495ED; }
+body { background:#F7F7F2; color:var(--ink); }
+:focus-visible { outline:3px solid #171717; outline-offset:3px; box-shadow:0 0 0 3px #fff; }
+header.sticky { background:#fff; border-color:var(--line); }
+header.sticky a.text-slate-900, header.sticky button, header.sticky nav a.text-slate-700 { color:#171717; }
+header.sticky nav a.text-blue-600 { color:#171717; text-decoration:underline; text-decoration-color:#6495ED; text-decoration-thickness:3px; text-underline-offset:.45em; }
+header.sticky nav a:hover { color:#171717; text-decoration:underline; text-decoration-color:#6495ED; text-underline-offset:.45em; }
+header.sticky nav#mobile-navigation { background:#fff; border-color:var(--line); }
+footer.bg-slate-900 { background:#171717; border-color:#404040; }
+footer .text-slate-400 { color:#d1d1d1; }
+.section h2, .home-cta h2, .page-hero h1 { color:#171717; }
+.section p, .lead, .hero-copy, .home-cta p { color:#424242; }
+.section p.eyebrow, .eyebrow, .home-split p.eyebrow, .home-band p.eyebrow { color:#303030; }
+.page-hero { background:#eef3fb; border-color:var(--line); }
+.home-hero { background:#F7F7F2; color:#171717; }
+.button, header.sticky nav a.bg-blue-600, header.sticky nav a.bg-blue-800 { background:#6495ED; color:#171717; }
+.button:hover { background:#82aaf2; color:#171717; }
+.hero-link, .text-link { color:#171717; border-color:#6495ED; }
+.hero-link:hover, .text-link:hover { color:#171717; border-color:#171717; }
+.hero-art { background:#e4eaf2; }
+.hero-art figcaption { background:linear-gradient(transparent,rgba(0,0,0,.9)); }
+.hero-bottom { border-color:var(--line); color:#424242; }
+.stats-band, .why-band, .home-band, .clients-band, .home-cta { background:#eaf0f9; border-color:var(--line); }
+.stats-inner p, .stats-inner span, .stats-inner strong, .industry-list span, .client-strip span { color:#171717; }
+.detail-card, .info-panel, .empty-state, .project-preview, .logo-placeholder { background:#fff; border-color:var(--line); color:#171717; }
+.detail-card svg { color:#3665af; }
+.project-image, .project-preview:nth-child(2) .project-image, .project-card:nth-child(2) .project-image, .project-preview:nth-child(3) .project-image, .project-card:nth-child(3) .project-image, .photo-fallback { background:#e4eaf2; color:#171717; }
+.project-card { padding:0; }
+
+/* Phase 9.6: one shared card hover/focus treatment.
+   Cards: .detail-card (Home services, Services, WhoWeServe, Projects),
+   .service-card, .project-preview (Home), .project-card (Projects),
+   .info-panel (About), plus reserved .empty-state and .logo-placeholder.
+   Only border-color, translate, box-shadow change: no layout, spacing,
+   palette or content edits. Individual `translate` composes with the
+   existing MotionEffects tilt transform instead of replacing it. */
+.detail-card,
+.service-card,
+.project-preview,
+.project-card,
+.info-panel,
+.logo-placeholder,
+.empty-state {
+  border: 1px solid var(--line);
+  border-radius: 0;
+  translate: 0 0;
+  transition: border-color 300ms ease, translate 300ms ease, box-shadow 300ms ease;
+}
+
+/* Tilt targets keep the exact Phase 9.5 timing for transform and
+   box-shadow; only the new border/translate channels use 300ms. */
+.service-card,
+.project-preview,
+.project-card {
+  transition: transform .25s ease, box-shadow .25s ease,
+              border-color 300ms ease, translate 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .detail-card:hover,
+  .service-card:hover,
+  .project-preview:hover,
+  .project-card:hover,
+  .info-panel:hover,
+  .logo-placeholder:hover,
+  .empty-state:hover {
+    border-color: #6495ED;
+    translate: 0 -2px;
+    box-shadow: 0 6px 18px rgba(100, 149, 237, 0.18);
+  }
+}
+
+/* Keyboard parity: focus-visible on the card itself, focus-within for
+   any card that later wraps a link or control. */
+.detail-card:focus-visible,
+.service-card:focus-visible,
+.project-preview:focus-visible,
+.project-card:focus-visible,
+.info-panel:focus-visible,
+.logo-placeholder:focus-visible,
+.empty-state:focus-visible,
+.detail-card:focus-within,
+.service-card:focus-within,
+.project-preview:focus-within,
+.project-card:focus-within,
+.info-panel:focus-within,
+.logo-placeholder:focus-within,
+.empty-state:focus-within {
+  border-color: #6495ED;
+  translate: 0 -2px;
+  box-shadow: 0 6px 18px rgba(100, 149, 237, 0.18);
+}
+
+/* Placeholder keeps its dashed treatment; hover only tints the border. */
+.logo-placeholder { border-style: dashed; }
+
+/* Image zoom stays contained inside the card's rounded, clipped box. */
+.project-preview,
+.project-card { overflow: hidden; }
+.project-preview .project-image,
+.project-card .project-image { overflow: hidden; }
+
+/* Reduced motion: keep the cornflower border, drop movement, shadow, zoom. */
+@media (prefers-reduced-motion: reduce) {
+  .detail-card:hover,
+  .service-card:hover,
+  .project-preview:hover,
+  .project-card:hover,
+  .info-panel:hover,
+  .logo-placeholder:hover,
+  .empty-state:hover,
+  .detail-card:focus-visible,
+  .service-card:focus-visible,
+  .project-preview:focus-visible,
+  .project-card:focus-visible,
+  .info-panel:focus-visible,
+  .logo-placeholder:focus-visible,
+  .empty-state:focus-visible,
+  .detail-card:focus-within,
+  .service-card:focus-within,
+  .project-preview:focus-within,
+  .project-card:focus-within,
+  .info-panel:focus-within,
+  .logo-placeholder:focus-within,
+  .empty-state:focus-within {
+    border-color: #6495ED;
+    translate: 0 0;
+    box-shadow: none;
+  }
+  .project-preview:hover .photo,
+  .project-preview:focus-within .photo,
+  .project-card:hover .photo,
+  .project-card:focus-within .photo { transform: none; }
+}
+
+/* Phase 9.7 — blurred photographic hero backgrounds.
+   The blur lives on a dedicated layer so headings, copy and controls stay sharp. */
+.has-hero-bg { position: relative; isolation: isolate; overflow: hidden; }
+.page-hero-bg,
+.home-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--hero-bg);
+  background-size: cover;
+  background-position: center;
+  filter: blur(5px) saturate(.9);
+  transform: scale(1.06);
+  transform-origin: center;
+  pointer-events: none;
+}
+/* Paper White wash keeps hero copy readable over any photograph. */
+.page-hero.has-hero-bg::after,
+.home-hero.has-hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(247,247,242,.82), rgba(247,247,242,.94));
+  pointer-events: none;
+}
+.page-hero.has-hero-bg,
+.home-hero.has-hero-bg { background: #F7F7F2; }
+
+/* Phase 9.9 — gentle hero background sway and staggered content entrance.
+   Movement is 3px peak, 10s ease-in-out, on the blurred layer only. */
+@keyframes heroSway {
+  0%, 100% { transform: scale(1.06) translateX(-3px); }
+  50%      { transform: scale(1.06) translateX(3px); }
+}
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero-bg,
+  .home-hero-bg { animation: heroSway 10s ease-in-out infinite; will-change: transform; }
+  .page-hero .shell > .eyebrow,
+  .page-hero .shell > h1,
+  .page-hero .shell > .lead,
+  .home-hero .hero-content > .eyebrow,
+  .home-hero .hero-content > h1,
+  .home-hero .hero-copy,
+  .home-hero .hero-actions {
+    animation: heroRise .7s ease-out both;
+  }
+  .page-hero .shell > h1 { animation-delay: .08s; }
+  .page-hero .shell > .lead { animation-delay: .16s; }
+  .home-hero .hero-content > h1 { animation-delay: .08s; }
+  .home-hero .hero-copy { animation-delay: .16s; }
+  .home-hero .hero-actions { animation-delay: .24s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-hero-bg,
+  .home-hero-bg,
+  .page-hero .shell > *,
+  .home-hero .hero-content > *,
+  .home-hero .hero-actions {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: scale(1.06);
+  }
+  .page-hero .shell > *,
+  .home-hero .hero-content > *,
+  .home-hero .hero-actions { transform: none; }
+}
+
+
+
+

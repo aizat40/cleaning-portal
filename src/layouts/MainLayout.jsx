@@ -3,8 +3,9 @@ import { Outlet, useLocation } from 'react-router';
 import { useEffect, useRef } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import MotionEffects from '../components/MotionEffects';
 
-const titles = { '/': 'Home', '/about': 'About Us', '/services': 'Services', '/projects': 'Projects', '/clients': 'Clients', '/contact': 'Contact Us' };
+const titles = { '/': 'Home', '/about': 'About Us', '/services': 'Services', '/projects': 'Projects', '/who-we-serve': 'Who We Serve' };
 
 function MainLayout() {
   const { pathname } = useLocation();
@@ -12,20 +13,6 @@ function MainLayout() {
   useEffect(() => {
     document.title = `${titles[pathname] || 'Page not found'} | Company`;
     mainRef.current?.focus();
-  }, [pathname]);
-  useEffect(() => {
-    const elements = mainRef.current?.querySelectorAll('.reveal') || [];
-    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    elements.forEach(element => { element.classList.add('reveal-ready'); observer.observe(element); });
-    return () => observer.disconnect();
   }, [pathname]);
   return (
     <>
@@ -37,6 +24,7 @@ function MainLayout() {
       </main>
 
       <Footer />
+      <MotionEffects pathname={pathname} mainRef={mainRef} />
     </>
   );
 }

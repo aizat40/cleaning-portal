@@ -25,7 +25,7 @@ function Navbar() {
     { name: 'About Us', path: '/about' },
     { name: 'Services', path: '/services' },
     { name: 'Projects', path: '/projects' },
-    { name: 'Clients', path: '/clients' },
+    { name: 'Who We Serve', path: '/who-we-serve' },
   ];
 
   return (
@@ -35,7 +35,7 @@ function Navbar() {
 
         {/* Company Logo */}
         <Link to="/" onClick={() => setIsOpen(false)} className="text-2xl font-bold text-slate-900">
-          <img className="brand-logo" src={`${import.meta.env.BASE_URL}images/logo.jpg`} alt="" width="96" height="64" />{company.name}
+          <img className="brand-logo" src={`${import.meta.env.BASE_URL}images/logo.png`} alt="" width="400" height="400" />{company.name}
         </Link>
 
         {/* Desktop Navigation */}
@@ -57,12 +57,7 @@ function Navbar() {
             </NavLink>
           ))}
 
-          <NavLink
-            to="/contact"
-            className={({ isActive }) => `rounded-md px-5 py-3 text-sm font-semibold text-white transition ${isActive ? 'bg-blue-800' : 'bg-blue-600 hover:bg-blue-700'}`}
-          >
-            Contact Us
-                      </NavLink>
+
 
         </nav>
 
@@ -103,13 +98,7 @@ function Navbar() {
               </NavLink>
             ))}
 
-            <NavLink
-              to="/contact"
-              onClick={() => setIsOpen(false)}
-              className={({ isActive }) => `flex min-h-11 items-center justify-center rounded-md px-5 py-3 text-center font-semibold text-white ${isActive ? 'bg-blue-800' : 'bg-blue-600'}`}
-            >
-              Contact Us
-                        </NavLink>
+
 
           </div>
 
