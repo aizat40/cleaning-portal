@@ -1,0 +1,1 @@
+export default function Page({label,title,intro,children}){return <><section className="page-hero"><div className="shell"><p className="eyebrow">{label}</p><h1>{title}</h1><p className="lead">{intro}</p></div></section><section className="section shell">{children}</section></>}
