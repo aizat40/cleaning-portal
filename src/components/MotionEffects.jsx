@@ -26,7 +26,7 @@ export default function MotionEffects() {
   return (
     <button type="button" className="back-to-top" hidden={!scrolled} aria-label="Back to top"
       onClick={() => scrollPage(0)}>
-      <ArrowUp size={20} aria-hidden="true" />
+      <ArrowUp size={24} aria-hidden="true" />
     </button>
   );
 }
