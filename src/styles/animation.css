@@ -1,0 +1,58 @@
+::highlight(typing-unrevealed) {
+  color: transparent;
+  text-shadow: none;
+}
+
+.typewriter { position: relative; }
+.typewriter-caret {
+  position: absolute;
+  /* Keep the last measured caret inside the heading if the text rewraps. */
+  top: clamp(0px, var(--caret-y, 0px), calc(100% - 0.78em));
+  left: clamp(0px, var(--caret-x, 0px), calc(100% - 2px));
+  width: 2px;
+  height: 0.78em;
+  background: #B91C2C;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity ease-out;
+}
+.typewriter-caret.is-typing { opacity: 0.82; transition-duration: 80ms !important; }
+
+.cursor-layer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+}
+.cursor-layer canvas { display: block; width: 100%; height: 100%; }
+.cursor-dot-position,
+.cursor-ring-position { position: absolute; top: 0; left: 0; opacity: 0; }
+.cursor-layer[data-visible] > span { opacity: 1; }
+.cursor-layer i {
+  display: block;
+  border-radius: 50%;
+  translate: -50% -50%;
+  transition: scale 180ms ease-out;
+}
+.cursor-dot-position i {
+  width: var(--cursor-dot);
+  height: var(--cursor-dot);
+  background: #B91C2C;
+}
+.cursor-ring-position i {
+  width: var(--cursor-ring);
+  height: var(--cursor-ring);
+  border: var(--cursor-border) solid #B91C2C;
+}
+[data-interactive] .cursor-ring-position i { scale: var(--cursor-hover-scale); }
+[data-pressed] .cursor-ring-position i { scale: 0.82; }
+[data-pressed] .cursor-dot-position i { scale: 0.7; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-layer { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::highlight(typing-unrevealed) { color: revert; }
+  .typewriter-caret { display: none; }
+}

@@ -1,11 +1,26 @@
 import { Link } from 'react-router';
-import { BriefcaseBusiness, ClipboardList, MessagesSquare } from 'lucide-react';
+import { Building2, Sparkles, Monitor, Recycle, Trees, Utensils } from 'lucide-react';
+import StaggerReveal from '../components/StaggerReveal';
 import Page from '../components/Page';
 import { services } from '../data/content';
-const icons = { briefcase: BriefcaseBusiness, clipboard: ClipboardList, messages: MessagesSquare };
+
+const icons = { building: Building2, sparkles: Sparkles, monitor: Monitor, recycle: Recycle, trees: Trees, utensils: Utensils };
+
 export default function Services() {
-  return <Page label="What we do" title="Our services" intro="Cleaning approaches for interiors, floors and outdoor surfaces.">
-    <div className="card-grid">{services.map(({ icon, title, description }) => { const Icon = icons[icon]; return <article className="detail-card" key={title}>{Icon && <Icon aria-hidden="true" size={28}/>}<h2>{title}</h2><p>{description}</p></article>; })}</div>
-    <Link className="text-link" to="/who-we-serve">Explore the spaces we consider</Link>
+  return <Page label="What we do" title="Our services" intro="Six connected service areas delivered for government agencies and institutional clients.">
+    <StaggerReveal className="card-grid">
+      {services.map(({ icon, title, description }) => {
+        const Icon = icons[icon] ?? Building2;
+        return <article className="detail-card service-card" key={title}
+          id={icon === 'monitor' ? 'ict-services' : undefined}
+          tabIndex={icon === 'monitor' ? -1 : undefined}>
+          <Icon aria-hidden="true" size={28} />
+          <h2>{title}</h2>
+          <p>{description}</p>
+        </article>;
+      })}
+    </StaggerReveal>
+    <p className="section-note">Service scope is agreed per engagement. Specific capabilities, certifications and technical specifications are not listed here.</p>
+    <Link className="text-link" to="/projects">See related project records</Link>
   </Page>;
 }

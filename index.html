@@ -2,17 +2,95 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon-192.png" />
-    <meta name="theme-color" content="#F7F7F2" />
+    <link rel="icon" href="%BASE_URL%favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="%BASE_URL%favicon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="%BASE_URL%favicon-192.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="AIMR Cleaning Services: illustrative cleaning services and project concepts." />
-    <title>AIMR Cleaning Services</title>
+    <meta name="theme-color" content="#F7F7F2" />
+    <meta
+      name="description"
+      content="AIMR DEVELOPMENT SDN BHD — facility management, cleaning and maintenance, ICT, waste management, landscaping and food catering services for government agencies and institutions in Malaysia."
+    />
+    <title>AIMR DEVELOPMENT SDN BHD</title>
+    <style>
+      html[data-booting] { overflow: hidden; }
+      #page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 1.25rem;
+        background: #F7F7F2;
+        transition: opacity 220ms ease, visibility 0s linear 220ms;
+      }
+      html:not([data-booting]) #page-loader { opacity: 0; visibility: hidden; pointer-events: none; }
+      #page-loader .loader-logo {
+        position: relative;
+        width: min(230px, 66vw);
+        aspect-ratio: 3.6;
+        overflow: hidden;
+      }
+      #page-loader img {
+        position: absolute;
+        top: 50%;
+        width: 100%;
+        height: auto;
+        translate: 0 -50%;
+        object-fit: contain;
+      }
+      .loader-track { width: min(14rem, 65vw); height: 2px; overflow: hidden; background: #F5E6E7; }
+      .loader-track::after { content: ''; display: block; width: 42%; height: 100%; background: #B91C2C; }
+      @media (prefers-reduced-motion: no-preference) {
+        #page-loader img { animation: loader-logo 1.6s ease-in-out infinite alternate; }
+        .loader-track::after { animation: loader-progress 1.2s ease-in-out infinite alternate; }
+      }
+      html:not([data-booting]) #page-loader img,
+      html:not([data-booting]) .loader-track::after { animation: none; }
+      @keyframes loader-logo { from { opacity: .7; } to { opacity: 1; } }
+      @keyframes loader-progress { from { transform: translateX(-30%); } to { transform: translateX(170%); } }
+      @media (prefers-reduced-motion: reduce) { #page-loader { transition: none; } }
+      #startup-error:not([hidden]) { margin: 3rem auto; max-width: 30rem; padding-inline: 1rem; color: #171717; }
+    </style>
   </head>
   <body>
+    <div id="page-loader" role="status" aria-label="Loading AIMR Development Sdn Bhd">
+      <span class="loader-logo">
+        <img src="%BASE_URL%images/logo.png" alt="" width="1600" height="1131" fetchpriority="high" />
+      </span>
+      <div class="loader-track" aria-hidden="true"></div>
+    </div>
     <div id="root"></div>
+    <p id="startup-error" hidden>The site is taking longer than expected. <a href="">Reload the page</a></p>
+    <noscript><p>JavaScript is required to open the AIMR website.</p></noscript>
+    <script>
+      (() => {
+        const root = document.getElementById('root');
+        const loader = document.getElementById('page-loader');
+        const error = document.getElementById('startup-error');
+        document.documentElement.dataset.booting = '';
+        root.inert = true;
+
+        function reveal() {
+          delete document.documentElement.dataset.booting;
+          root.inert = false;
+          loader.setAttribute('aria-hidden', 'true');
+        }
+
+        const watchdog = setTimeout(() => {
+          reveal();
+          error.hidden = root.hasChildNodes();
+        }, 6500);
+
+        document.addEventListener('aimr:ready', () => {
+          clearTimeout(watchdog);
+          reveal();
+          error.hidden = true;
+        }, { once: true });
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

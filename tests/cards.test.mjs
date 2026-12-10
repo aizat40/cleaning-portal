@@ -7,7 +7,7 @@ const read = async (path) => (await readFile(new URL(`../${path}`, import.meta.u
 // Phase 9.6: one shared hover/focus treatment for every card-like surface.
 const CARD_SELECTORS = ['.detail-card', '.service-card', '.project-preview', '.project-card', '.info-panel'];
 
-test('one shared rule covers every card-like element with a cornflower border', async () => {
+test('one shared rule covers every card-like element with a red brand border', async () => {
   const css = await read('src/styles/redesign.css');
   const block = css.match(/\.detail-card,\n\.service-card,\n\.project-preview,\n\.project-card,\n\.info-panel,[\s\S]*?\n\}/);
   assert.ok(block, 'shared card rule missing');
@@ -19,32 +19,32 @@ test('one shared rule covers every card-like element with a cornflower border', 
   assert.match(block[0], /transition:[^;]*box-shadow 300ms ease/);
 });
 
-test('hover border is cornflower, subtle, and limited to fine pointers', async () => {
+test('hover border is Primary Crimson, subtle, and limited to fine pointers', async () => {
   const css = await read('src/styles/redesign.css');
   const hover = css.match(/@media \(hover: hover\) and \(pointer: fine\) \{[\s\S]*?\n\}\n/);
   assert.ok(hover, 'fine-pointer hover block missing');
   assert.match(hover[0], /\.detail-card:hover/);
   assert.match(hover[0], /\.project-card:hover/);
-  assert.match(hover[0], /border-color:\s*#6495ED/);
+  assert.match(hover[0], /border-color:\s*#B91C2C/);
   assert.match(hover[0], /translate:\s*0 -2px/);
-  assert.match(hover[0], /box-shadow:\s*0 6px 18px rgba\(100, 149, 237, 0\.18\)/);
+  assert.match(hover[0], /box-shadow:\s*0 6px 18px rgba\(185, 28, 44, 0\.14\)/);
   const noHover = css.split('@media (hover: hover) and (pointer: fine)')[0];
-  const cardHover = /\.(detail-card|service-card|project-preview|project-card|info-panel|logo-placeholder|empty-state):hover\s*\{[^}]*border-color:\s*#6495ED/;
-  assert.doesNotMatch(noHover, cardHover, 'card cornflower hover outside the fine-pointer guard');
+  const cardHover = /\.(detail-card|service-card|project-preview|project-card|info-panel|logo-placeholder|empty-state):hover\s*\{[^}]*border-color:\s*#B91C2C/;
+  assert.doesNotMatch(noHover, cardHover, 'card red hover outside the fine-pointer guard');
 });
 
 test('keyboard focus gets the same treatment', async () => {
   const css = await read('src/styles/redesign.css');
   assert.match(css, /\.detail-card:focus-visible/);
   assert.match(css, /\.project-card:focus-within/);
-  assert.match(css, /\.info-panel:focus-visible,[\s\S]*?border-color:\s*#6495ED/);
+  assert.match(css, /\.info-panel:focus-visible,[\s\S]*?border-color:\s*#B91C2C/);
 });
 
 test('reduced motion keeps the border but drops transform, shadow and zoom', async () => {
   const css = await read('src/styles/redesign.css');
   const reduced = css.match(/@media \(prefers-reduced-motion: reduce\) \{[\s\S]*?\.project-card:focus-within \.photo \{ transform: none; \}[\s\S]*?\n\}/);
   assert.ok(reduced, 'reduced-motion card block missing');
-  assert.match(reduced[0], /border-color:\s*#6495ED/);
+  assert.match(reduced[0], /border-color:\s*#B91C2C/);
   assert.match(reduced[0], /translate:\s*0 0/);
   assert.match(reduced[0], /box-shadow:\s*none/);
   assert.match(reduced[0], /\.photo \{ transform: none; \}/);

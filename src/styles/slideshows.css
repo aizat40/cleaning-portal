@@ -1,0 +1,151 @@
+/* Image frames preserve the space and aspect ratio of each asset. */
+.image-frame { position: relative; display: block; flex: none; overflow: hidden; }
+.image-frame > .photo { display: block; width: 100%; height: 100%; object-fit: inherit; object-position: inherit; }
+.image-frame[data-image-state="loading"] > .photo { opacity: 0; }
+.image-skeleton, .image-fallback { position: absolute; inset: 0; }
+.image-skeleton { background: #e8e7e2; overflow: hidden; }
+.image-skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, #ffffff88 48%, transparent 76%);
+  transform: translateX(-100%);
+}
+.image-fallback { display: grid; place-items: center; background: #F5E6E7; color: #8F1725; font-size: .75rem; font-weight: 700; }
+@media (prefers-reduced-motion: no-preference) {
+  .image-skeleton::after { animation: image-shimmer 1.4s ease-in-out infinite; }
+}
+@keyframes image-shimmer { to { transform: translateX(100%); } }
+
+/* Shared controls use native buttons and keep vertical touch scrolling. */
+.carousel { touch-action: pan-y pinch-zoom; }
+.carousel-arrows, .hero-tools { display: flex; align-items: center; gap: .5rem; }
+.carousel-arrow {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #B91C2C;
+  border-radius: 50%;
+  background: transparent;
+  color: #8F1725;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.carousel-arrow:hover { background: #8F1725; color: #fff; }
+.carousel :is(button, a):focus-visible { outline: 2px solid #B91C2C; outline-offset: 3px; }
+.carousel-count { display: flex; align-items: baseline; gap: .35rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.carousel-count strong { font-size: 1.3rem; }
+.carousel-count span { font-size: .78rem; }
+
+.hero-slideshow {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #F7F7F2;
+  background: #262120;
+}
+.hero-frames, .hero-frames::after, .hero-frame, .hero-frame-image { position: absolute; inset: 0; }
+.hero-frames { z-index: -1; pointer-events: none; }
+.hero-frames::after {
+  content: '';
+  z-index: 2;
+  background: linear-gradient(90deg, rgba(23,23,23,.94), rgba(23,23,23,.84) 41%, rgba(23,23,23,.50) 74%, rgba(23,23,23,.32)),
+    linear-gradient(0deg, rgba(23,23,23,.80), transparent 42%);
+}
+.hero-frame { opacity: 0; transition: opacity 1000ms ease; }
+.hero-frame.is-active { opacity: 1; }
+.hero-frame-image {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: var(--image-position);
+  background: linear-gradient(125deg, #332729, #65605b);
+}
+.hero-frame-image .image-fallback { background: radial-gradient(ellipse at 76% 44%, #746664, #262120 72%); }
+.hero-frame-image .image-skeleton { background: #514b49; }
+.hero-slideshow-inner { padding-block: clamp(3rem, 8vw, 7rem) 1.3rem; }
+.hero-slideshow .eyebrow { color: #f4c7ca; }
+.hero-slides { display: grid; }
+.hero-slide {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  min-width: 0;
+  visibility: hidden;
+}
+.hero-slide.is-active { visibility: visible; }
+.hero-slide h1 {
+  max-width: min(22ch, 55rem);
+  margin-block: .95rem 1.15rem;
+  font-size: clamp(2.55rem, 6.4vw, 5.25rem);
+  line-height: .99;
+  overflow-wrap: anywhere;
+}
+.hero-slide .hero-copy {
+  max-width: 57ch;
+  margin: 0;
+  color: #f3ede9;
+  font-size: clamp(.96rem, 1.5vw, 1.1rem);
+  line-height: 1.65;
+}
+.hero-slide .hero-actions { margin-block: auto 0; padding-top: 1.45rem; gap: .95rem 1.4rem; }
+.hero-slide .hero-link { color: #fff; border-color: #ffccd0; }
+.hero-slide .hero-link:hover { color: #ffccd0; }
+.hero-slideshow :is(button, a):focus-visible { outline-color: #ffccd0; }
+.hero-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 1rem; margin-top: clamp(1.35rem, 4vw, 3.25rem); }
+.hero-pagination { display: flex; align-items: center; gap: .65rem 1.25rem; }
+.hero-slideshow .carousel-count strong { color: #ffd2d5; }
+.hero-slideshow .carousel-arrow { color: #fff; border-color: #f7f7f2a0; background: #17171765; }
+.hero-slideshow .carousel-arrow:hover { border-color: #B91C2C; background: #8F1725; }
+.hero-indicators { display: flex; align-items: center; }
+.hero-indicators button {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+  color: #fff;
+}
+.hero-indicators button::before {
+  content: '';
+  width: .44rem;
+  height: .44rem;
+  border-radius: 50%;
+  background: currentColor;
+  transition: transform 230ms ease, background-color 230ms ease;
+}
+.hero-indicators button[aria-current]::before { color: #ffb6bd; transform: scale(1.65); }
+.hero-progress { height: 2px; background: #ffffff42; margin-top: .85rem; }
+.hero-progress span { display: block; height: 100%; background: #DC3545; transform-origin: left; animation: slideshow-progress var(--slide-time) linear both; }
+@keyframes slideshow-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero-slideshow-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .85rem; padding-top: .75rem; color: #e7dfdb; font-size: .74rem; }
+@media (max-width: 767px) {
+  .hero-frames::after {
+    background: linear-gradient(115deg, rgba(23,23,23,.91), rgba(23,23,23,.70)),
+      linear-gradient(0deg, rgba(23,23,23,.66), transparent 60%);
+  }
+  .hero-slideshow-inner { padding-top: 2.5rem; }
+  .hero-slide h1 { max-width: 100%; font-size: clamp(2.55rem, 9.4vw, 4.5rem); }
+}
+@media (max-width: 430px) {
+  .hero-pagination { gap: .3rem; }
+  .hero-indicators button { width: 1.48rem; }
+  .hero-tools, .carousel-arrows { gap: .3rem; }
+  .hero-controls .carousel-arrow { width: 2.5rem; height: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide.is-active :is(.hero-copy, .hero-actions) { animation: slide-fade 560ms ease-out both; }
+  .hero-slide.is-active .hero-actions { animation-delay: 160ms; }
+  .route-content { animation: route-fade 260ms ease-out both; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .hero-frame .photo { animation: hero-frame-drift 8s ease-in-out infinite alternate both paused; }
+  [data-playing] .hero-frame.is-active .photo { animation-play-state: running; }
+}
+@keyframes slide-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes route-fade { from { opacity: .55; } to { opacity: 1; } }
+@keyframes hero-frame-drift { from { transform: scale(1); } to { transform: scale(1.06) translate(-.7%, .4%); } }

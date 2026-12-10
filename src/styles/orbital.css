@@ -1,0 +1,262 @@
+/* The diagram and its coordinates share a square reference box. */
+.about-orbital {
+  --orbit-ink: var(--icon-hover);
+  --orbit-soft: var(--icon-soft-bg);
+  --orbit-line: color-mix(in srgb, var(--accent) 23%, transparent);
+  --orbit-fade: 420ms;
+  display: grid;
+  align-items: center;
+  gap: clamp(1.6rem, 4vw, 4.25rem);
+  margin-top: clamp(3rem, 7vw, 6rem);
+}
+@media (min-width: 1024px) {
+  .about-orbital { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.orbital-navigation {
+  container: orbit / inline-size;
+  min-width: 0;
+  width: min(100%, 32rem);
+  justify-self: center;
+}
+.orbital-plane {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 50% 48%, var(--surface) 2%, var(--orbit-soft) 37%, transparent 71%);
+}
+.orbital-decoration, .orbital-node-group, .orbital-spokes {
+  position: absolute;
+  inset: 0;
+}
+.orbital-decoration { pointer-events: none; }
+.orbital-spokes { width: 100%; height: 100%; overflow: visible; }
+.orbital-spokes line {
+  vector-effect: non-scaling-stroke;
+  stroke: var(--orbit-line);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+.orbital-spokes .orbital-connector {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+}
+.orbital-ring {
+  position: absolute;
+  inset: var(--ring-inset);
+  border: 1px solid var(--orbit-line);
+  border-radius: 50%;
+}
+.orbital-ring-inner { --ring-inset: 27%; }
+.orbital-ring-main { --ring-inset: 19%; }
+.orbital-ring-outer { --ring-inset: 8%; border-style: dotted; }
+.orbital-particle-track { --ring-inset: 19%; border: 0; }
+.orbital-particle-track i {
+  position: absolute;
+  inset: 0;
+  transform: rotate(var(--particle-angle, 24deg));
+}
+.orbital-particle-track i + i { --particle-angle: 218deg; }
+.orbital-particle-track i::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  opacity: .55;
+}
+.orbital-brand {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--orbit-line);
+  background: var(--surface);
+  box-shadow: 0 6px 22px var(--orbit-line);
+}
+.orbital-brand .company-logo { width: 84%; }
+.orbital-node {
+  --node-size: clamp(4rem, 21cqi, 6.25rem);
+  position: absolute;
+  top: var(--node-y);
+  left: var(--node-x);
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: .27rem;
+  width: var(--node-size);
+  height: var(--node-size);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 5px 15px #17171712;
+  font-size: clamp(.625rem, 2.45cqi, .76rem);
+  font-weight: 650;
+  line-height: 1.2;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: scale 220ms ease, border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
+.orbital-node > svg:first-child { color: var(--orbit-ink); flex: none; }
+.orbital-node[aria-pressed="true"] {
+  border: 2px solid var(--accent);
+  background: var(--orbit-soft);
+  color: var(--orbit-ink);
+  box-shadow: 0 0 0 5px var(--orbit-line);
+  z-index: 1;
+}
+.orbital-node-check {
+  position: absolute;
+  top: 0;
+  right: 0;
+  box-sizing: content-box;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--surface);
+}
+@media (hover: hover) and (pointer: fine) {
+  .orbital-node:hover { scale: 1.05; border-color: var(--accent); box-shadow: 0 4px 22px var(--orbit-line); }
+}
+.about-orbital button:focus-visible { outline: 2px solid var(--orbit-ink); outline-offset: 4px; z-index: 2; }
+
+/* Keep the same controls in a native horizontal strip on narrow containers. */
+@container orbit (max-width: 298px) {
+  .orbital-plane { aspect-ratio: auto; padding-top: 74%; }
+  .orbital-decoration { aspect-ratio: 1; width: 70%; inset: 0 15% auto; }
+  .orbital-spokes { display: none; }
+  .orbital-brand { top: 0; translate: -50% 46%; width: 36%; }
+  .orbital-node-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    overflow-x: auto;
+    padding: 8px;
+    scroll-padding: 8px;
+  }
+  .orbital-node {
+    position: relative;
+    inset: auto;
+    translate: none;
+    flex: 0 0 auto;
+    flex-direction: row;
+    height: auto;
+    min-height: 44px;
+    width: auto;
+    padding: .5rem .75rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    white-space: nowrap;
+  }
+}
+
+.orbital-content { min-width: 0; }
+.orbital-content > .eyebrow { color: var(--orbit-ink); }
+.orbital-content .orbital-heading {
+  margin: .45rem 0 1.2rem;
+  font-size: clamp(2rem, 4.1vw, 3.35rem);
+  line-height: 1.03;
+  letter-spacing: -.045em;
+}
+.orbital-panel {
+  border: 1px solid var(--orbit-line);
+  border-radius: 20px;
+  padding: clamp(1.05rem, 2.6vw, 2rem);
+  background: radial-gradient(ellipse at 100% 0%, var(--orbit-soft), transparent 59%), var(--surface);
+  box-shadow: 0 12px 32px #1717170d;
+}
+.orbital-statements { display: grid; }
+.orbital-statement {
+  grid-area: 1 / 1;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--orbit-fade) ease, visibility 0s linear var(--orbit-fade);
+}
+.orbital-statement[data-selected] { opacity: 1; visibility: visible; transition-delay: 0s; }
+.orbital-statement-top, .orbital-controls { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.orbital-statement-icon {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  aspect-ratio: 1;
+  border: 1px solid var(--orbit-line);
+  border-radius: 50%;
+  color: var(--orbit-ink);
+  background: var(--surface);
+}
+.orbital-count { color: var(--muted); font-size: .8rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.orbital-count strong { color: var(--orbit-ink); font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 650; line-height: 1; }
+.orbital-statement .orbital-category-label {
+  margin: 1rem 0 .35rem;
+  color: var(--orbit-ink);
+  font-size: .67rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.orbital-statement h3 {
+  margin: 0 0 .6rem;
+  color: var(--ink);
+  font-size: clamp(1.45rem, 2.6vw, 2.05rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+.orbital-statement .orbital-description { margin: 0; max-width: 55ch; font-size: .96rem; line-height: 1.65; }
+.orbital-controls { margin-top: 1.15rem; padding-top: .85rem; border-top: 1px solid var(--orbit-line); }
+.orbital-pagination { display: flex; flex-wrap: wrap; }
+.orbital-pagination button {
+  display: grid;
+  place-items: center;
+  min-width: 1.78rem;
+  min-height: 2.75rem;
+  border-radius: .3rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.orbital-pagination button::before {
+  content: '';
+  width: .46rem;
+  height: .46rem;
+  border-radius: 999px;
+  background: #686368;
+  transition: width 220ms ease, background-color 220ms ease;
+}
+.orbital-pagination button[aria-pressed="true"]::before { width: .95rem; background: var(--accent); }
+@media (max-width: 360px) {
+  .orbital-controls { gap: .4rem; }
+  .orbital-pagination button { min-width: 1.55rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbital-ring-outer { animation: orbit-turn 48s linear infinite paused; }
+  .orbital-particle-track { animation: orbit-turn 38s linear infinite paused; }
+  .orbital-brand { animation: orbit-glow 5s ease-in-out infinite alternate paused; }
+  .orbital-node[aria-pressed="true"] { animation: orbit-glow 5s ease-in-out infinite alternate paused; }
+  [data-orbit-running] :is(.orbital-ring-outer, .orbital-particle-track, .orbital-brand, .orbital-node) { animation-play-state: running; }
+  [data-orbit-running] .orbital-connector { animation: orbit-connect 500ms cubic-bezier(.22, 1, .36, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-orbital *, .about-orbital *::before { transition: none; }
+  .orbital-node:hover { scale: none; }
+  .orbital-particle-track { display: none; }
+}
+@keyframes orbit-turn { to { rotate: 1turn; } }
+@keyframes orbit-glow { to { box-shadow: 0 0 0 6px var(--orbit-line), 0 8px 28px var(--orbit-line); } }
+@keyframes orbit-connect { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

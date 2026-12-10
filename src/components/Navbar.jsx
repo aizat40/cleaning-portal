@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import { Menu, X } from 'lucide-react';
 import { company } from '../data/content';
+import CompanyLogo from './CompanyLogo';
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -34,8 +35,8 @@ function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
         {/* Company Logo */}
-        <Link to="/" onClick={() => setIsOpen(false)} className="text-2xl font-bold text-slate-900">
-          <img className="brand-logo" src={`${import.meta.env.BASE_URL}images/logo.png`} alt="" width="400" height="400" />{company.name}
+        <Link to="/" onClick={() => setIsOpen(false)} className="brand-lockup" aria-label={`${company.name} home`}>
+          <CompanyLogo decorative />
         </Link>
 
         {/* Desktop Navigation */}

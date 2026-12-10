@@ -2,6 +2,7 @@
 import { Link } from 'react-router';
 
 import { company } from '../data/content';
+import CompanyLogo from './CompanyLogo';
 
 function Footer() {
   return (
@@ -11,9 +12,7 @@ function Footer() {
 
         {/* Company Information */}
         <div>
-          <h2 className="mb-4 text-2xl font-bold">
-            <img className="brand-logo" src={`${import.meta.env.BASE_URL}images/logo.png`} alt="" width="96" height="64" />{company.name}
-          </h2>
+          <div className="footer-logo"><CompanyLogo /></div>
 
           <p className="text-sm leading-7 text-slate-400">
             {company.overview}
@@ -33,6 +32,21 @@ function Footer() {
           </div>
         </div>
 
+        {/* Company Details */}
+        <div>
+          <h3 className="mb-5 font-semibold">Company Details</h3>
+
+          <dl className="flex flex-col gap-4 text-sm text-slate-400">
+            <div>
+              <dt className="text-slate-300">Established</dt>
+              <dd>{company.established}</dd>
+            </div>
+            <div>
+              <dt className="text-slate-300">Registered address</dt>
+              <dd>{company.address}</dd>
+            </div>
+          </dl>
+        </div>
 
       </div>
 
